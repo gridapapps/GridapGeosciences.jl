@@ -79,9 +79,13 @@ colors = [_colors[1] _colors[2] _colors[3]]
 
 dir = datadir()*"/assembly"
 df = collect_results(dir)
+sort!(df, :NUM_REF)
 
 for p in [1,2,3]
-  b_ext = df[df.p_fe .== p,:b_ext]
+
+  xplot = df[df.p_fe .== p, :NUM_REF]
+
+  b_ext = df[df.p_fe .== p, :b_ext]
   b_int = df[df.p_fe .== p, :b_int]
 
 
@@ -103,9 +107,9 @@ for p in [1,2,3]
 
 
 
-  xplot = [1,2,3,4,5,6]
+
   plot()
-  plot!(xplot, [ratio_ts, ratio_mem, ratio_mem],
+  plot!(xplot, [ratio_ts, ratio_mem, ratio_alloc],
         lw=3,
         markers=markers, ms=markersize,color=colors,
       label=["Time" "Mem" "Alloc"])
