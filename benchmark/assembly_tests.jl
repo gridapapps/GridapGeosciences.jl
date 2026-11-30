@@ -14,7 +14,7 @@ RADIUS = 1.0
 degree = 24
 
 
-p_fe = 3
+p_fe = 1
 
 for NUM_REF in collect(1:6)
 
