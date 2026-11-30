@@ -89,12 +89,16 @@ for p in [1,2,3]
   b_int = df[df.p_fe .== p, :b_int]
 
 
-  m_int = median.(b_int)
-  m_ext = median.(b_ext)
+  m_int = minimum.(b_int)
+  m_ext = minimum.(b_ext)
 
   ts_int = time.(m_int)
   ts_ext = time.(m_ext)
   ratio_ts = ts_int./ts_ext
+
+  ### memory
+  m_int = median.(b_int)
+  m_ext = median.(b_ext)
 
   mem_int = memory.(m_int)
   mem_ext = memory.(m_ext)
