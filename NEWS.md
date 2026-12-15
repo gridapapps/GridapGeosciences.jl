@@ -8,10 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 
 ### Added
+
+### Changed
+
+## [0.7.3] - 2026-12-15
+
+### Added
 - Implemented `simplexify(::AtlasDiscreteModel)`, and made refinement compatible with simplex meshes (on serial meshes).
 
 ### Changed
 - Fixed sign error in Stokes and vector Laplacian test. Since [Pr #63](https://github.com/gridapapps/GridapGeosciences.jl/pull/63)
+- Bumped Gridap.jl, GridapDistributed.jl and GridapP4est versions. Since [Pr #69](https://github.com/gridapapps/GridapGeosciences.jl/pull/69)
+- Changed mpi-laplacian tests to run separately via github actions. 
 
 ## [0.7.2] - 2026-08-18
 

@@ -69,19 +69,19 @@ if TESTCASE ∈ ("all", "mpi", "mpi-laplacian")
   include("Laplacian/mpi/runtests.jl")
 end
 
-if TESTCASE == "mpi-laplacian-helmholtz"
+if TESTCASE ∈ ("all", "mpi", "mpi-laplacian-helmholtz")
   include("Laplacian/mpi/HelmholtzTests.jl")
 end
 
-if TESTCASE == "mpi-laplacian-hodge-scalar"
+if TESTCASE ∈ ("all", "mpi", "mpi-laplacian-hodge-scalar")
   include("Laplacian/mpi/HodgeLaplacianScalarTests.jl")
 end
 
-if TESTCASE == "mpi-laplacian-hodge-vector"
+if TESTCASE ∈ ("all", "mpi", "mpi-laplacian-hodge-vector")
   include("Laplacian/mpi/HodgeLaplacianVectorTests.jl")
 end
 
-if TESTCASE == "mpi-laplacian-laplace-beltrami"
+if TESTCASE ∈ ("all", "mpi", "mpi-laplacian-laplace-beltrami")
   include("Laplacian/mpi/LaplaceBeltramiTests.jl")
 end
 
