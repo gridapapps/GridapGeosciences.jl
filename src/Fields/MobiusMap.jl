@@ -36,7 +36,7 @@ function Gridap.Arrays.evaluate!(cache, m::MobiusMap, xs::AbstractArray{<:Point}
 end
 
 function Gridap.Arrays.return_cache(_::FieldGradient{1,<:MobiusMap}, xs::AbstractArray{<:Point})
-  CachedArray(similar(xs, TensorValue{2,3,Float64}))
+  CachedArray(similar(xs, TensorValue{2,3,Float64,6}))
 end
 Gridap.Arrays.evaluate!(_, f::FieldGradient{1,<:MobiusMap}, x::Point) =
   _mobius_jac(f.object.radius, f.object.half_width, f.object.theta_offset, x)

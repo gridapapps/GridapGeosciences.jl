@@ -68,7 +68,7 @@ function Gridap.Arrays.evaluate!(cache, m::CubedSphereMap, xs::AbstractArray{<:P
 end
 
 function Gridap.Arrays.return_cache(_::FieldGradient{1,<:CubedSphereMap}, xs::AbstractArray{<:Point{2}})
-  CachedArray(similar(xs, TensorValue{2,3,Float64}))
+  CachedArray(similar(xs, TensorValue{2,3,Float64,6}))
 end
 Gridap.Arrays.evaluate!(_, f::FieldGradient{1,<:CubedSphereMap}, x::Point{2}) =
   _csphere_jac(f.object.panel, f.object.radius, x)

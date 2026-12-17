@@ -26,7 +26,7 @@ function Gridap.Arrays.evaluate!(cache, m::CylinderMap, xs::AbstractArray{<:Poin
 end
 
 function Gridap.Arrays.return_cache(_::FieldGradient{1,<:CylinderMap}, xs::AbstractArray{<:Point})
-  CachedArray(similar(xs, TensorValue{2,3,Float64}))
+  CachedArray(similar(xs, TensorValue{2,3,Float64,6}))
 end
 Gridap.Arrays.evaluate!(_, f::FieldGradient{1,<:CylinderMap}, x::Point) = _cyl_jac(f.object.radius, x)
 function Gridap.Arrays.evaluate!(cache, f::FieldGradient{1,<:CylinderMap}, xs::AbstractArray{<:Point})
